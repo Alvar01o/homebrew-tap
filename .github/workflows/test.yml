@@ -34,3 +34,17 @@ jobs:
           sleep 2
           test "$(guakaro --is-visible)" = 1
           guakaro --quit
+      - name: Start it from a terminal
+        run: |
+          sleep 2
+          # script provides the terminal
+          script -q /dev/null guakaro < /dev/null
+          sleep 2
+          test "$(guakaro --is-visible)" = 1
+          guakaro --quit
+      - name: Ignore the Python files of the current folder
+        run: |
+          mkdir hostile && cd hostile
+          echo 'print("wrong code")' > uuid.py
+          PYTHONPATH="$PWD" guakaro --version | tee output
+          ! grep "wrong code" output
