@@ -3,8 +3,8 @@ class Guakaro < Formula
 
   desc "Drop-down terminal, ported from Guake"
   homepage "https://alvar01o.github.io/guakaro/"
-  url "https://github.com/Alvar01o/guakaro/archive/refs/tags/v0.2.1.tar.gz"
-  sha256 "aa4918f57f91d0882cc7008d7a98f31b9603906738f671610b5436652b145d72"
+  url "https://github.com/Alvar01o/guakaro/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "38a8810115b4a6eb7169dc0bea83c6fdcf50498ef66906ea3497d805a03ff6f6"
   license "GPL-2.0-or-later"
 
   depends_on "adwaita-icon-theme"
@@ -61,7 +61,7 @@ class Guakaro < Formula
         guakaro
 
       Then press F12, or fn+F12 on most Mac keyboards, to show or hide it.
-      Turn on "Start Guake at login" in the preferences to always have it ready.
+      Turn on "Start Guakaro at login" in the preferences to always have it ready.
     EOS
   end
 
