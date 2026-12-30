@@ -3,8 +3,8 @@ class Guakaro < Formula
 
   desc "Drop-down terminal, ported from Guake"
   homepage "https://alvar01o.github.io/guakaro/"
-  url "https://github.com/Alvar01o/guakaro/archive/refs/tags/v0.3.0.tar.gz"
-  sha256 "38a8810115b4a6eb7169dc0bea83c6fdcf50498ef66906ea3497d805a03ff6f6"
+  url "https://github.com/Alvar01o/guakaro/archive/refs/tags/v0.4.0.tar.gz"
+  sha256 "8a1b8e57f0e0ca45762becb1f0828bc64ea8cd7557c146d08daf3e5eaa77d611"
   license "GPL-2.0-or-later"
 
   depends_on "adwaita-icon-theme"
