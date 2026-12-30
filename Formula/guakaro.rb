@@ -3,8 +3,8 @@ class Guakaro < Formula
 
   desc "Drop-down terminal, ported from Guake"
   homepage "https://alvar01o.github.io/guakaro/"
-  url "https://github.com/Alvar01o/guakaro/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "2ebab4020bbef9932ad6ccf5c02c7af4c36ae0e9778b80fa2d2777eea90e0bb5"
+  url "https://github.com/Alvar01o/guakaro/archive/refs/tags/v0.2.1.tar.gz"
+  sha256 "aa4918f57f91d0882cc7008d7a98f31b9603906738f671610b5436652b145d72"
   license "GPL-2.0-or-later"
 
   depends_on "adwaita-icon-theme"
@@ -51,7 +51,7 @@ class Guakaro < Formula
     (bin/"guakaro").write <<~SH
       #!/bin/sh
       export PATH="#{HOMEBREW_PREFIX}/bin:$PATH"
-      exec "#{opt_libexec}/bin/python" -m guake.main "$@"
+      exec "#{opt_libexec}/bin/python" -I -m guake.main "$@"
     SH
   end
 
