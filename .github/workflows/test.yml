@@ -1,0 +1,36 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  guakaro:
+    runs-on: macos-26
+    timeout-minutes: 30
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_ENV_HINTS: 1
+    steps:
+      - uses: actions/checkout@v7
+      - name: Use this commit as the tap
+        run: |
+          git switch -C main
+          brew tap alvar01o/tap "$GITHUB_WORKSPACE"
+      - run: brew install alvar01o/tap/guakaro
+      - run: brew test alvar01o/tap/guakaro
+      - name: Start the app
+        run: |
+          open "$(brew --prefix guakaro)/Guakaro.app"
+          for _ in $(seq 60); do
+            test -S "$HOME/Library/Application Support/Guakaro/guakaro.sock" && break
+            sleep 1
+          done
+          guakaro --show
+          sleep 2
+          test "$(guakaro --is-visible)" = 1
+          guakaro --quit
